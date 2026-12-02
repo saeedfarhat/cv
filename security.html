@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity | Saeed Farhat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <nav>
+        <div class="logo">SF.</div>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="security.html" class="active">Cybersecurity</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <h2>Cybersecurity Practice</h2>
+        <p class="sub">
+            Practicing web security concepts in authorized learning environments,
+            with a focus on identifying and understanding common vulnerabilities.
+        </p>
+
+        <div class="filters" style="margin-top:28px;">
+            <button class="tab-btn active" data-tab="topics">Topics</button>
+            <button class="tab-btn" data-tab="tools">Tools &amp; Platforms</button>
+        </div>
+
+        <div class="tab-panel" id="topics">
+            <div class="grid">
+                <div class="card">
+                    <h3>SQL Injection</h3>
+                    <p class="sub">Studying SQLi concepts in guided labs.</p>
+                </div>
+                <div class="card">
+                    <h3>Cross-Site Scripting</h3>
+                    <p class="sub">Reflected, stored, and DOM-based XSS, including source-to-sink data flow.</p>
+                </div>
+                <div class="card">
+                    <h3>HTTP Fundamentals</h3>
+                    <p class="sub">Browser security testing and understanding requests and responses.</p>
+                </div>
+                <div class="card">
+                    <h3>Linux &amp; Networking</h3>
+                    <p class="sub">Building foundations in command-line usage and networking.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-panel" id="tools" style="display:none;">
+            <div class="grid">
+                <div class="card">
+                    <h3>Burp Suite</h3>
+                    <p class="sub">Configuring a browser proxy and inspecting HTTP requests and responses during labs.
+                    </p>
+                </div>
+                <div class="card">
+                    <h3>PortSwigger Web Security Academy</h3>
+                    <p class="sub">Guided labs on web vulnerabilities.</p>
+                </div>
+                <div class="card">
+                    <h3>TryHackMe</h3>
+                    <p class="sub">Introductory practice.</p>
+                </div>
+                <div class="card">
+                    <h3>VirtualBox &amp; Linux</h3>
+                    <p class="sub">Local lab environments for safe practice.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>© 2026 Saeed Farhat Mohammed</footer>
+    <script src="script.js"></script>
+</body>
+
+</html>
