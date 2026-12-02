@@ -1,61 +1,270 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Saeed Farhat | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saeed Farhat — IT student, software developer, and cybersecurity enthusiast. Explore projects, skills, and contact information.">
+  <meta name="theme-color" content="#08111f">
+  <title>Saeed Farhat | Developer & Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08111f;
+      --surface: #101d30;
+      --surface-2: #14243a;
+      --text: #eef5ff;
+      --muted: #a7b6ca;
+      --accent: #52e0c4;
+      --accent-2: #69a9ff;
+      --line: rgba(173, 199, 230, .14);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 82% 4%, rgba(47, 115, 184, .19), transparent 32rem),
+        radial-gradient(ellipse at 4% 35%, rgba(40, 191, 164, .09), transparent 30rem),
+        var(--bg);
+      color: var(--text); font-family: "DM Sans", sans-serif; line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .container { width: min(var(--max), calc(100% - 42px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: rgba(8,17,31,.82); border-bottom: 1px solid var(--line); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font: 700 1.15rem "Space Grotesk", sans-serif; letter-spacing: -.04em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 26px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); border-radius: 10px; padding: 8px 12px; cursor: pointer; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 55px; padding: 90px 0 80px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px rgba(82,224,196,.12); }
+    h1,h2,h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.12; letter-spacing: -.045em; }
+    h1 { font-size: clamp(3rem, 6.7vw, 5.8rem); margin: 22px 0; max-width: 760px; }
+    h1 .gradient { background: linear-gradient(100deg, var(--accent), #8bbdff 78%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { color: var(--muted); font-size: 1.1rem; max-width: 650px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border-radius: 12px; padding: 12px 19px; font-weight: 700; border: 1px solid transparent; transition: .2s ease; }
+    .btn-primary { color: #06151a; background: var(--accent); }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(82,224,196,.2); }
+    .btn-secondary { border-color: var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-card { position: relative; padding: 28px; border: 1px solid rgba(130,178,220,.2); border-radius: 25px; background: linear-gradient(145deg, rgba(24,43,67,.92), rgba(12,25,42,.92)); box-shadow: 0 30px 90px rgba(0,0,0,.25); overflow: hidden; }
+    .hero-card:before { content: ""; position: absolute; width: 190px; height: 190px; right: -80px; top: -85px; border-radius: 50%; background: rgba(82,224,196,.12); filter: blur(5px); }
+    .terminal-top { display: flex; gap: 7px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .terminal-top i { width: 9px; height: 9px; border-radius: 50%; background: #f18b83; }
+    .terminal-top i:nth-child(2) { background: #e9c46a; } .terminal-top i:nth-child(3) { background: #52e0a2; }
+    .code-lines { padding-top: 22px; font: 500 .91rem/2 "Space Grotesk", monospace; color: #c4d5e9; }
+    .code-lines .green { color: var(--accent); } .code-lines .blue { color: #8bbdff; } .code-lines .dim { color: #71869f; }
+    .mini-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin-top: 24px; }
+    .mini-stat { padding: 13px; border: 1px solid var(--line); border-radius: 13px; background: rgba(255,255,255,.025); }
+    .mini-stat strong { display: block; font: 700 1.1rem "Space Grotesk"; color: var(--accent); }
+    .mini-stat span { color: var(--muted); font-size: .78rem; }
+    section { padding: 82px 0; }
+    .section-head { max-width: 680px; margin-bottom: 35px; }
+    .kicker { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { font-size: clamp(2.1rem, 4vw, 3.2rem); margin: 10px 0 13px; }
+    .section-intro { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
+    .panel { background: rgba(16,29,48,.78); border: 1px solid var(--line); border-radius: 19px; padding: 27px; }
+    .panel p { color: var(--muted); margin: 0; }
+    .focus-list { display: grid; gap: 13px; }
+    .focus-item { display: flex; gap: 13px; align-items: flex-start; }
+    .focus-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; background: rgba(82,224,196,.1); color: var(--accent); font-weight: 800; }
+    .focus-item strong { display: block; margin-bottom: 2px; }
+    .focus-item span { color: var(--muted); font-size: .9rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; }
+    .skill-card { padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: rgba(16,29,48,.68); }
+    .skill-card h3 { font-size: 1.05rem; margin: 0 0 14px; letter-spacing: -.02em; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { padding: 6px 10px; border-radius: 8px; background: rgba(105,169,255,.09); color: #c6dcf8; font-size: .8rem; border: 1px solid rgba(105,169,255,.12); }
+    .projects-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project { display: flex; flex-direction: column; min-height: 310px; padding: 25px; border-radius: 19px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(20,36,58,.95), rgba(12,24,40,.92)); transition: .22s ease; }
+    .project:hover { transform: translateY(-5px); border-color: rgba(82,224,196,.45); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 24px; }
+    .project-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; color: var(--accent); background: rgba(82,224,196,.1); font-size: 1.35rem; }
+    .project-type { color: var(--muted); font-size: .76rem; }
+    .project h3 { font-size: 1.45rem; margin: 0 0 10px; }
+    .project p { color: var(--muted); font-size: .94rem; margin: 0 0 20px; }
+    .project .tags { margin-top: auto; }
+    .project-link { color: var(--accent); font-weight: 700; font-size: .88rem; margin-top: 20px; display: inline-flex; gap: 8px; align-items: center; }
+    .learning { display: grid; grid-template-columns: .8fr 1.2fr; gap: 25px; align-items: start; }
+    .learning-box { border-left: 2px solid var(--accent); padding: 3px 0 3px 22px; }
+    .learning-box h3 { margin: 0 0 7px; font-size: 1.12rem; letter-spacing: -.02em; }
+    .learning-box p { margin: 0 0 22px; color: var(--muted); }
+    .contact-card { padding: 38px; border-radius: 22px; border: 1px solid rgba(82,224,196,.22); background: linear-gradient(120deg, rgba(24,55,67,.78), rgba(16,29,48,.9)); display: flex; align-items: center; justify-content: space-between; gap: 25px; }
+    .contact-card h2 { margin-top: 0; }
+    .contact-card p { color: var(--muted); margin-bottom: 0; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; gap: 35px; padding: 70px 0 55px; }
+      .hero-card { max-width: 560px; }
+      .about-grid, .learning { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2,1fr); }
+    }
+    @media (max-width: 600px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      nav { min-height: 68px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px 22px; background: #0b1728; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 14px; }
+      .nav-links.open { display: flex; }
+      h1 { font-size: clamp(2.7rem, 13vw, 4rem); }
+      section { padding: 62px 0; }
+      .skills-grid, .projects-grid { grid-template-columns: 1fr; }
+      .contact-card { padding: 26px; align-items: flex-start; flex-direction: column; }
+      .hero-copy { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .reveal { opacity: 1; transform: none; transition: none; } }
+  </style>
 </head>
-
 <body>
-    <nav>
-        <div class="logo">SF.</div>
-        <ul>
-            <li><a href="index.html" class="active">Home</a></li>
-            <li><a href="skills.html">Skills</a></li>
-            <li><a href="projects.html">Projects</a></li>
-            <li><a href="security.html">Cybersecurity</a></li>
-            <li><a href="contact.html">Contact</a></li>
-        </ul>
+  <div class="nav-wrap">
+    <nav class="container">
+      <a class="brand" href="#home">SAEED<span>.</span></a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#security">Cybersecurity</a><a href="#contact">Contact</a>
+      </div>
     </nav>
+  </div>
 
-    <main>
-        <section class="hero">
-            <span class="tag">IT / Computing Student</span>
-            <h1>Saeed Farhat Mohammed</h1>
-            <p class="sub">
-                Motivated undergraduate focused on cybersecurity and software development.
-                Building a foundation in web application security, networking, Linux,
-                and programming through hands-on labs and independent projects.
-            </p>
-            <a href="skills.html" class="btn">View Skills</a>
-            <a href="projects.html" class="btn outline">See Projects</a>
-        </section>
-
-        <h2>Core Strengths</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>Problem Solving</h3>
-                <p class="sub">Breaking down problems and practicing with C++ challenges.</p>
-            </div>
-            <div class="card">
-                <h3>Self-Directed Learning</h3>
-                <p class="sub">Learning through labs, courses and independent projects.</p>
-            </div>
-            <div class="card">
-                <h3>Technical Curiosity</h3>
-                <p class="sub">Always digging into how things work and how they break.</p>
-            </div>
-            <div class="card">
-                <h3>Team Collaboration</h3>
-                <p class="sub">Interested in youth-led technical communities.</p>
-            </div>
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> IT Student · Developer · Security Enthusiast</div>
+        <h1>Building useful software.<br><span class="gradient">Learning to secure it.</span></h1>
+        <p class="hero-copy">I'm Saeed Farhat, an IT student interested in software development, artificial intelligence, and cybersecurity. I enjoy turning ideas into practical projects and understanding how to make digital products more useful and secure.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work <span>↗</span></a>
+          <a class="btn btn-secondary" href="#contact">Get in touch</a>
         </div>
-    </main>
+      </div>
+      <aside class="hero-card" aria-label="Developer profile card">
+        <div class="terminal-top"><i></i><i></i><i></i></div>
+        <div class="code-lines">
+          <div><span class="dim">01</span> <span class="blue">const</span> developer = {</div>
+          <div><span class="dim">02</span> &nbsp; name: <span class="green">"Saeed Farhat"</span>,</div>
+          <div><span class="dim">03</span> &nbsp; focus: [</div>
+          <div><span class="dim">04</span> &nbsp;&nbsp; <span class="green">"Software Development"</span>,</div>
+          <div><span class="dim">05</span> &nbsp;&nbsp; <span class="green">"Cybersecurity"</span>,</div>
+          <div><span class="dim">06</span> &nbsp;&nbsp; <span class="green">"Artificial Intelligence"</span></div>
+          <div><span class="dim">07</span> &nbsp; ],</div>
+          <div><span class="dim">08</span> &nbsp; mindset: <span class="green">"Build. Learn. Improve."</span></div>
+          <div><span class="dim">09</span> };</div>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat"><strong>2+</strong><span>Practical projects</span></div>
+          <div class="mini-stat"><strong>Always</strong><span>Learning mindset</span></div>
+        </div>
+      </aside>
+    </header>
 
-    <footer>© 2026 Saeed Farhat Mohammed</footer>
-    <script src="script.js"></script>
+    <section id="about">
+      <div class="container">
+        <div class="section-head reveal"><div class="kicker">A little about me</div><h2>Curious by nature.<br>Practical by choice.</h2><p class="section-intro">I believe the best way to learn technology is to build, test, make mistakes, and improve.</p></div>
+        <div class="about-grid">
+          <div class="panel reveal"><p>I'm studying IT and building my skills across programming, web technologies, and cybersecurity. My interests include creating web applications, exploring AI-powered tools, and learning how applications can be tested and protected. I focus on projects that solve clear problems and help me grow through hands-on experience.</p></div>
+          <div class="panel focus-list reveal">
+            <div class="focus-item"><div class="focus-icon">01</div><div><strong>Build real projects</strong><span>Turn ideas into working web applications.</span></div></div>
+            <div class="focus-item"><div class="focus-icon">02</div><div><strong>Understand security</strong><span>Learn defensive security and web application testing in legal labs.</span></div></div>
+            <div class="focus-item"><div class="focus-icon">03</div><div><strong>Keep improving</strong><span>Strengthen fundamentals through consistent practice.</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head reveal"><div class="kicker">What I work with</div><h2>Skills & technologies</h2><p class="section-intro">A growing toolkit built through coursework, self-learning, and practical projects.</p></div>
+        <div class="skills-grid">
+          <article class="skill-card reveal"><h3>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">C++</span><span class="tag">PHP</span><span class="tag">JavaScript</span></div></article>
+          <article class="skill-card reveal"><h3>Web Development</h3><div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Flask</span><span class="tag">MySQL</span><span class="tag">Responsive UI</span></div></article>
+          <article class="skill-card reveal"><h3>Cybersecurity</h3><div class="tags"><span class="tag">Burp Suite</span><span class="tag">Linux</span><span class="tag">Web Security</span><span class="tag">OWASP Basics</span></div></article>
+          <article class="skill-card reveal"><h3>AI & Data</h3><div class="tags"><span class="tag">Machine Learning Fundamentals</span><span class="tag">PDF Processing</span><span class="tag">Data Analysis</span></div></article>
+          <article class="skill-card reveal"><h3>Tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">VS Code</span><span class="tag">XAMPP</span></div></article>
+          <article class="skill-card reveal"><h3>Core Strengths</h3><div class="tags"><span class="tag">Problem Solving</span><span class="tag">Research</span><span class="tag">Continuous Learning</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head reveal"><div class="kicker">Selected work</div><h2>Projects I've built</h2><p class="section-intro">A selection of practical applications. Each project represents a problem explored and skills put into practice.</p></div>
+        <div class="projects-grid">
+          <article class="project reveal">
+            <div class="project-top"><div class="project-icon">✚</div><span class="project-type">Web Application · PHP / MySQL</span></div>
+            <h3>Smart Pharmacy Management</h3>
+            <p>A pharmacy management system designed to organize medicines, categories, sales, purchases, employees, stock levels, and reports through a centralized dashboard.</p>
+            <div class="tags"><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML / CSS</span><span class="tag">XAMPP</span></div>
+            <a class="project-link" href="https://github.com/saeedfarhat" target="_blank" rel="noopener">View GitHub profile ↗</a>
+          </article>
+          <article class="project reveal">
+            <div class="project-top"><div class="project-icon">▤</div><span class="project-type">AI / Web Application · Python</span></div>
+            <h3>AI Resume Analyzer</h3>
+            <p>A Flask application that extracts information from uploaded PDF resumes, identifies skills, provides a resume overview, and compares a resume with selected job roles.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">PyPDF</span><span class="tag">HTML / CSS</span></div>
+            <a class="project-link" href="https://github.com/saeedfarhat/AI-Resume-Analyzer" target="_blank" rel="noopener">View source code ↗</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="container">
+        <div class="section-head reveal"><div class="kicker">Security journey</div><h2>Learning to think defensively.</h2><p class="section-intro">My cybersecurity learning is focused on understanding risks and improving the security of systems and web applications.</p></div>
+        <div class="learning">
+          <div class="panel reveal"><h3 style="margin-top:0">Current interests</h3><div class="tags"><span class="tag">Web Application Security</span><span class="tag">Linux</span><span class="tag">Networking</span><span class="tag">OWASP</span><span class="tag">Burp Suite</span></div></div>
+          <div class="learning-box reveal">
+            <h3>Hands-on learning</h3><p>Practicing web security concepts in authorized training environments and learning to identify common application weaknesses.</p>
+            <h3>Development with security in mind</h3><p>Applying good practices such as authentication, input validation, and access control while building web applications.</p>
+            <h3>Next step</h3><p>Continue strengthening networking, Linux, secure coding, and structured penetration-testing fundamentals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div><div class="kicker">Let's connect</div><h2>Have an opportunity or an idea?</h2><p>I'm open to learning opportunities, internships, collaboration, and interesting projects.</p></div>
+          <div class="hero-actions" style="margin:0">
+            <a class="btn btn-primary" href="https://github.com/saeedfarhat" target="_blank" rel="noopener">GitHub ↗</a>
+            <a class="btn btn-secondary" href="mailto:YOUR_EMAIL@example.com">Email me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Saeed Farhat. All rights reserved.</span><span>Designed with purpose · Built for the web</span></div></footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => {
+      const opened = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(opened));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(item => observer.observe(item));
+  </script>
 </body>
-
 </html>
